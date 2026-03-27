@@ -3,7 +3,12 @@ function getDefaultApiBaseUrl() {
     return 'http://localhost:4000';
   }
 
-  return `${window.location.protocol}//${window.location.hostname}:4000`;
+  const isLocalHost =
+    window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+
+  return isLocalHost
+    ? `${window.location.protocol}//${window.location.hostname}:4000`
+    : '';
 }
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? getDefaultApiBaseUrl();

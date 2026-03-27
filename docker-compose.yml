@@ -6,14 +6,14 @@ services:
     environment:
       PORT: 4000
       HOST: 0.0.0.0
-      FRONTEND_ORIGIN: http://localhost:8080
+      FRONTEND_ORIGIN: ${APP_DOMAIN:-http://localhost:8080}
       DATABASE_FILE: /app/data/worldrank.sqlite
-      JWT_SECRET: change-this-secret-for-docker
+      JWT_SECRET: ${JWT_SECRET:-change-this-secret-for-docker}
       COOKIE_NAME: worldrank_session
     volumes:
       - ./backend/data:/app/data
-    ports:
-      - "4000:4000"
+    expose:
+      - "4000"
 
   frontend:
     build:
@@ -23,5 +23,5 @@ services:
     container_name: worldrank-frontend
     depends_on:
       - backend
-    ports:
-      - "8080:80"
+    expose:
+      - "80"

@@ -9,6 +9,10 @@ import {
 } from '../services/auth.service.js';
 import { loginSchema, registerSchema } from '../validation/auth.schemas.js';
 
+function useSecureCookies() {
+  return env.frontendOrigin.startsWith('https://');
+}
+
 function setSessionCookie(reply, user) {
   const token = signAuthToken({
     userId: user.id,
@@ -20,7 +24,7 @@ function setSessionCookie(reply, user) {
     httpOnly: true,
     sameSite: 'lax',
     path: '/',
-    secure: false,
+    secure: useSecureCookies(),
     maxAge: 60 * 60 * 24 * 7,
   });
 }
@@ -61,7 +65,7 @@ export async function logout(_request, reply) {
     httpOnly: true,
     sameSite: 'lax',
     path: '/',
-    secure: false,
+    secure: useSecureCookies(),
     maxAge: 0,
     expires: new Date(0),
   });

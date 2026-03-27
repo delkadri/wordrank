@@ -22,6 +22,7 @@ For containerized usage:
 
 ```powershell
 cd backend
+Copy-Item .env.example .env
 npm install
 npm run db:init
 npm run dev
@@ -34,6 +35,7 @@ Backend URL:
 
 ```powershell
 cd frontend
+Copy-Item .env.example .env
 npm install
 npm run dev
 ```
@@ -72,17 +74,16 @@ npm run db:init
 From the repository root:
 
 ```powershell
+Copy-Item .env.example .env
 docker compose up --build
 ```
-
-This starts:
-- frontend on `http://localhost:8080`
-- backend on `http://localhost:4000`
 
 Notes:
 - the frontend container serves the built app through `nginx`
 - API requests are proxied from the frontend container to the backend container
 - SQLite data is persisted in `backend/data/`
+- this compose file is primarily intended for reverse-proxy platforms such as Coolify
+- for local usage, prefer the local run commands above unless you add your own host port mapping for the frontend
 
 ### Stop the containers
 
@@ -106,6 +107,33 @@ Remove-Item .\backend\data\worldrank.sqlite -ErrorAction SilentlyContinue
 docker compose up --build
 ```
 
+## Deploy on Coolify
+
+The Docker stack is ready for a single public domain where:
+- `frontend` serves the app
+- `frontend` proxies `/api` to `backend`
+- `backend` stays internal
+
+For this project, use:
+- `https://wordquiz.delkadri.com`
+
+Recommended Coolify setup:
+1. Deploy the repository as a Docker Compose application.
+2. Attach the public domain to the `frontend` service.
+3. Keep the `backend` service private/internal.
+4. Create a root `.env` file in Coolify with:
+
+```env
+APP_DOMAIN=https://wordquiz.delkadri.com
+JWT_SECRET=replace-with-a-long-random-secret
+```
+
+Production behavior already handled in code:
+- on a non-localhost domain, the frontend automatically uses same-origin API calls
+- `nginx` proxies `/api` to the backend container
+- auth cookies automatically become `secure` when `FRONTEND_ORIGIN` is `https`
+- Fastify trusts the reverse proxy, which is important behind Coolify
+
 ## Useful Commands
 
 Frontend:
@@ -127,7 +155,6 @@ npm run start
 ## Default Ports
 
 - Frontend local dev: `5173`
-- Frontend Docker: `8080`
 - Backend: `4000`
 
 ## Project Structure

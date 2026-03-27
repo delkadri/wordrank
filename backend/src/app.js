@@ -12,6 +12,7 @@ import { progressRoutes } from './routes/progress.routes.js';
 export function buildApp() {
   const app = Fastify({
     logger: true,
+    trustProxy: true,
   });
 
   const allowedOrigins = new Set([
