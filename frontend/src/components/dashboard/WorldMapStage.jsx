@@ -269,7 +269,7 @@ export default function WorldMapStage({ countries, selectedCountryCode }) {
 
   return (
     <div className="space-y-4">
-      <div className="relative hidden overflow-hidden rounded-[1.85rem] border border-white/10 bg-[linear-gradient(180deg,rgba(15,23,42,0.92),rgba(2,6,23,0.98))] shadow-[0_30px_80px_rgba(2,6,23,0.42)] lg:block">
+      <div className="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-[linear-gradient(180deg,rgba(15,23,42,0.92),rgba(2,6,23,0.98))] shadow-[0_30px_80px_rgba(2,6,23,0.42)] sm:rounded-[1.85rem]">
         <svg
           viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
           className="h-auto w-full"
